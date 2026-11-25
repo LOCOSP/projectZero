@@ -17,6 +17,26 @@ projectZero is a LAB C5 board add-on firmware that layers blackout, Sniffer Dog,
 - **Flipper Zero companion app** mirrors the CLI features and keeps the handheld navigation lightweight.
 - **LAB C5 board** is available on Tindie: https://www.tindie.com/products/lab/lab-esp32c5-flipper-zero-marauder/
 
+## XIAO ESP32-C5 as the WDGWars cluster bridge
+
+The XIAO build (`projectZerobyLOCOSP-xiao-*.zip` in [Releases](../../releases)) runs as the **cluster bridge** for the
+**WDGWars Android app**: plug the XIAO into the phone over USB-OTG and use it from the app.
+Support for more hosts is coming soon.
+
+**Flashing**
+
+- One click from the browser: https://wdgwars.pl/workshop#flash, tile **"bridge · WDGWars app"**.
+- Or manually with the XIAO zip, see *Flashing the ESP32-C5 Firmware* below.
+- It must be the **XIAO** build: it talks to the phone over the native USB-C port, the WROOM build does not.
+
+**Quick check:** open the XIAO's USB serial port (115200) and send `version`; it answers `JanOS version: 1.7.5`.
+
+**What it is not**
+
+- Not node firmware: the Marauder node firmware does not run on this build, and this build does not turn a XIAO
+  into a fleet node.
+- No keys are stored on the bridge.
+
 ## Overview
 
 The firmware focuses on a small set of repeatable operations: discover targets, decide which networks matter, disrupt or impersonate them, and log the evidence. Use the CLI for fine control or the Flipper UI when you need a glanceable dashboard. The entire `ESP32C5/main/main.c` file is JanOS, a ground-up ESP-IDF stack written by the LAB team specifically for this hardware.
